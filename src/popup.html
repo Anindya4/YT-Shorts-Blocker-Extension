@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shorts Block</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="../icons/icon48.png" alt="" width="28" height="28" />
+      <h1>Shorts Block</h1>
+    </header>
+
+    <label class="row">
+      <span>
+        <strong>Block Shorts</strong>
+        <small>Remove Shorts from feed, search &amp; sidebar</small>
+      </span>
+      <input type="checkbox" id="enabled" />
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <label class="row">
+      <span>
+        <strong>Redirect Shorts pages</strong>
+        <small>Open /shorts links in the normal player</small>
+      </span>
+      <input type="checkbox" id="redirect" />
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <p class="status" id="status"></p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

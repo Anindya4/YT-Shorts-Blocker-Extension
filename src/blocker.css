@@ -1,0 +1,54 @@
+/*
+ * Shorts Block — flash-free hiding.
+ *
+ * Every rule is gated on `html.sb-active`. The class is added synchronously by
+ * content.js at document_start when blocking is enabled, and removed when the
+ * user toggles the extension off. That way this stylesheet is always loaded but
+ * stays completely inert until (and unless) the script activates it — letting
+ * the toggle work without reloading the page.
+ */
+
+/* ---- Shorts shelves / sections (home, subscriptions, search, channel) ---- */
+html.sb-active ytd-reel-shelf-renderer,
+html.sb-active ytd-rich-shelf-renderer[is-shorts],
+html.sb-active ytm-reel-shelf-renderer,
+html.sb-active grid-shelf-view-model,
+html.sb-active ytm-shorts-lockup-view-model,
+html.sb-active ytm-shorts-lockup-view-model-v2,
+html.sb-active ytGridShelfViewModelHost {
+  display: none !important;
+}
+
+/* A rich section that only contains a Shorts shelf (home page blocks) */
+html.sb-active ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.sb-active ytd-rich-section-renderer:has(ytd-reel-shelf-renderer) {
+  display: none !important;
+}
+
+/* ---- Individual Shorts items wherever they appear ---- */
+html.sb-active ytd-rich-item-renderer:has(a[href^="/shorts"]),
+html.sb-active ytd-grid-video-renderer:has(a[href^="/shorts"]),
+html.sb-active ytd-video-renderer:has(a[href^="/shorts"]),
+html.sb-active ytd-compact-video-renderer:has(a[href^="/shorts"]),
+html.sb-active ytd-item-section-renderer:has(a[href^="/shorts"]):not(:has(ytd-video-renderer:not(:has(a[href^="/shorts"])))) {
+  display: none !important;
+}
+
+/* ---- Sidebar / guide entries that lead to Shorts ---- */
+html.sb-active ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.sb-active ytd-guide-entry-renderer:has(a[href^="/shorts"]),
+html.sb-active ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html.sb-active ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]) {
+  display: none !important;
+}
+
+/* ---- Channel page "Shorts" tab ---- */
+html.sb-active yt-tab-shape[tab-title="Shorts"],
+html.sb-active tp-yt-paper-tab:has([title="Shorts"]) {
+  display: none !important;
+}
+
+/* ---- Filter / search chips for Shorts ---- */
+html.sb-active ytd-search ytd-shelf-renderer:has(a[href^="/shorts"]) {
+  display: none !important;
+}

@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Shorts Block — Aggressive YouTube Shorts Blocker",
+  "version": "1.0.0",
+  "description": "Aggressively removes YouTube Shorts from your feed, sidebar, search, subscriptions, and channels. Optionally redirects Shorts to the normal player.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Shorts Block",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "css": ["src/blocker.css"],
+      "js": ["src/content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "shorts-block@local.extension",
+      "strict_min_version": "121.0"
+    }
+  }
+}
